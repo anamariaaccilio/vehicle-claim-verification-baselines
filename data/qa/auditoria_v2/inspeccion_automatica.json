@@ -1,0 +1,753 @@
+{
+ "tipo": "AUDITORÍA AUTOMÁTICA: inspección visual hecha por el asistente (modelo de IA) sobre recortes; NO es revisión humana",
+ "fecha": "2026-11-29",
+ "fugas_pares_entre_particiones": {
+  "candidatos": 10,
+  "mismo_vehiculo_misma_escena": [
+   [
+    "hitl:Car damages 1180",
+    "validation",
+    "hitl:Car damages 495",
+    "train"
+   ],
+   [
+    "hitl:Car damages 1160",
+    "validation",
+    "hitl:Car damages 1188",
+    "train"
+   ]
+  ],
+  "otros_8": "vehículos distintos fotografiados sobre el mismo fondo de estudio; no son fugas",
+  "pares_que_tocan_test": 0,
+  "lamina": "inspección de data/qa/auditoria_v2/fugas.json (pares_entre_particiones_detalle)"
+ },
+ "detecciones_confiadas_sin_anotacion": {
+  "criterio": "yolo11m post hoc, confianza>=0.6, IoU<0.3 con toda caja anotada, solo validación y test (fuera de muestra del detector)",
+  "n": 55,
+  "conteo": {
+   "posible_anotacion_faltante": 10,
+   "granularidad_distinta_misma_zona": 19,
+   "falso_positivo_del_detector": 26
+  },
+  "detalle": [
+   {
+    "k": 0,
+    "source_image_id": "hitl:Car damages 1065",
+    "class": "scratch",
+    "conf": 0.7254080176353455,
+    "bbox_norm": [
+     0.515948408741062,
+     0.12544144163740442,
+     0.6034526932710982,
+     0.25639711745241855
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 1,
+    "source_image_id": "hitl:Car damages 1065",
+    "class": "scratch",
+    "conf": 0.6793395280838013,
+    "bbox_norm": [
+     0.0025225520807470978,
+     0.21150433154816323,
+     0.13123421749826206,
+     0.3385617195291722
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 2,
+    "source_image_id": "hitl:Car damages 1068",
+    "class": "broken_part",
+    "conf": 0.643906831741333,
+    "bbox_norm": [
+     0.4348726124562604,
+     0.33492359551857775,
+     0.6319152426032428,
+     0.5018377349132628
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 3,
+    "source_image_id": "hitl:Car damages 1086",
+    "class": "broken_part",
+    "conf": 0.6096791625022888,
+    "bbox_norm": [
+     0.09450309196214997,
+     0.3448890487500726,
+     0.29941282379493284,
+     0.4181757079624332
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 4,
+    "source_image_id": "hitl:Car damages 1091",
+    "class": "missing_part",
+    "conf": 0.6989424228668213,
+    "bbox_norm": [
+     0.8653284748708169,
+     0.5979795294292902,
+     0.9101649006520669,
+     0.6976231073929091
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 5,
+    "source_image_id": "hitl:Car damages 1143",
+    "class": "broken_part",
+    "conf": 0.7339100241661072,
+    "bbox_norm": [
+     0.2847561949237263,
+     0.3358579270383145,
+     0.6011154873864534,
+     0.5638651746384641
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 6,
+    "source_image_id": "hitl:Car damages 1166",
+    "class": "broken_part",
+    "conf": 0.6061005592346191,
+    "bbox_norm": [
+     0.01862468667652296,
+     0.42947432335386887,
+     0.2665823438893194,
+     0.5686587881534657
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 7,
+    "source_image_id": "hitl:Car damages 1166",
+    "class": "broken_part",
+    "conf": 0.6030493378639221,
+    "bbox_norm": [
+     0.02395434224087259,
+     0.43080812819460607,
+     0.2660381275674571,
+     0.5101291169511512
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 8,
+    "source_image_id": "hitl:Car damages 1171",
+    "class": "dent",
+    "conf": 0.7474026083946228,
+    "bbox_norm": [
+     0.5806397809425882,
+     0.5013566620495855,
+     0.6639817547118809,
+     0.5908207484654018
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 9,
+    "source_image_id": "hitl:Car damages 1181",
+    "class": "scratch",
+    "conf": 0.692823052406311,
+    "bbox_norm": [
+     0.2433965728038878,
+     0.46845341935942447,
+     0.3281313918706939,
+     0.5471241625049447
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 10,
+    "source_image_id": "hitl:Car damages 1182",
+    "class": "broken_part",
+    "conf": 0.7405745387077332,
+    "bbox_norm": [
+     0.0736637643537384,
+     0.426748295305065,
+     0.6155146770963109,
+     0.8673117150324854
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 11,
+    "source_image_id": "hitl:Car damages 1204",
+    "class": "missing_part",
+    "conf": 0.7458644509315491,
+    "bbox_norm": [
+     0.23277800860889455,
+     0.6394439864028347,
+     0.388682564312124,
+     0.8215453212161316
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 12,
+    "source_image_id": "hitl:Car damages 1205",
+    "class": "broken_part",
+    "conf": 0.6903637051582336,
+    "bbox_norm": [
+     0.3504855178472564,
+     0.4063650203656547,
+     0.8531315360482283,
+     0.8311629154511142
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 13,
+    "source_image_id": "hitl:Car damages 1237",
+    "class": "crack",
+    "conf": 0.7069392204284668,
+    "bbox_norm": [
+     0.5767773787180582,
+     0.38494224760660656,
+     0.7294067541758219,
+     0.5195272866781656
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 14,
+    "source_image_id": "hitl:Car damages 1248",
+    "class": "missing_part",
+    "conf": 0.8921256065368652,
+    "bbox_norm": [
+     0.11725027450008096,
+     0.5775921203503703,
+     0.23875537931610266,
+     0.7325013193236647
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 15,
+    "source_image_id": "hitl:Car damages 1267",
+    "class": "broken_part",
+    "conf": 0.6070299744606018,
+    "bbox_norm": [
+     0.6821913964476161,
+     0.5893996348932161,
+     1.0,
+     0.7622030951469587
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 16,
+    "source_image_id": "hitl:Car damages 1269",
+    "class": "broken_part",
+    "conf": 0.7405681610107422,
+    "bbox_norm": [
+     0.4637333822513812,
+     0.18729266146262355,
+     0.6185837550716505,
+     0.32598897063555393
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 17,
+    "source_image_id": "hitl:Car damages 127",
+    "class": "missing_part",
+    "conf": 0.882849395275116,
+    "bbox_norm": [
+     0.7979917444454867,
+     0.6102928161621094,
+     0.8688630877800707,
+     0.7414834456010299
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 18,
+    "source_image_id": "hitl:Car damages 1275",
+    "class": "broken_part",
+    "conf": 0.6441670060157776,
+    "bbox_norm": [
+     0.5043275566931418,
+     0.5405411091256649,
+     0.9395368236585707,
+     0.9245656764253657
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 19,
+    "source_image_id": "hitl:Car damages 1324",
+    "class": "scratch",
+    "conf": 0.6820565462112427,
+    "bbox_norm": [
+     0.45348562752095084,
+     0.35752259829207533,
+     0.6445472353980655,
+     0.44665140142424875
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 20,
+    "source_image_id": "hitl:Car damages 1324",
+    "class": "scratch",
+    "conf": 0.6247434616088867,
+    "bbox_norm": [
+     0.3227280542665257,
+     0.5504041872358879,
+     0.41143068394864113,
+     0.6049453149454821
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 21,
+    "source_image_id": "hitl:Car damages 181",
+    "class": "scratch",
+    "conf": 0.641373872756958,
+    "bbox_norm": [
+     0.6660482192180566,
+     0.7295249210848354,
+     0.7782692993886372,
+     0.7917576706755706
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 22,
+    "source_image_id": "hitl:Car damages 233",
+    "class": "scratch",
+    "conf": 0.7366733551025391,
+    "bbox_norm": [
+     0.5093580329943003,
+     0.6034639132440787,
+     0.5568164753464033,
+     0.7090236046079403
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 23,
+    "source_image_id": "hitl:Car damages 244",
+    "class": "scratch",
+    "conf": 0.712551474571228,
+    "bbox_norm": [
+     0.514817531753636,
+     0.5174788282391225,
+     0.56742580581761,
+     0.564144484785841
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 24,
+    "source_image_id": "hitl:Car damages 249",
+    "class": "broken_part",
+    "conf": 0.8386083841323853,
+    "bbox_norm": [
+     0.2051249570066824,
+     0.21656221061795702,
+     0.4090199596477005,
+     0.5064383938236905
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 25,
+    "source_image_id": "hitl:Car damages 287",
+    "class": "missing_part",
+    "conf": 0.883668065071106,
+    "bbox_norm": [
+     0.864182609835712,
+     0.5828730773925781,
+     0.9757652139125236,
+     0.7117965698242188
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 26,
+    "source_image_id": "hitl:Car damages 391",
+    "class": "corrosion",
+    "conf": 0.8110848069190979,
+    "bbox_norm": [
+     0.057469967911416724,
+     0.6173514361357569,
+     0.11945927172973939,
+     0.6744663359931167
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 27,
+    "source_image_id": "hitl:Car damages 391",
+    "class": "broken_part",
+    "conf": 0.6050289869308472,
+    "bbox_norm": [
+     0.03727516614106066,
+     0.0,
+     0.19008408931263707,
+     0.2404478191331004
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 28,
+    "source_image_id": "hitl:Car damages 410",
+    "class": "broken_part",
+    "conf": 0.6004448533058167,
+    "bbox_norm": [
+     0.6570891567211056,
+     0.4313390725432431,
+     0.7212654765526852,
+     0.5398382486706992
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 29,
+    "source_image_id": "hitl:Car damages 466",
+    "class": "broken_part",
+    "conf": 0.8293941020965576,
+    "bbox_norm": [
+     0.4249386710916611,
+     0.430072600435214,
+     0.5342770608776181,
+     0.571275128428959
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 30,
+    "source_image_id": "hitl:Car damages 466",
+    "class": "scratch",
+    "conf": 0.6880208849906921,
+    "bbox_norm": [
+     0.2828516288662127,
+     0.77555646007084,
+     0.3669260334416082,
+     0.9069104945927954
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 31,
+    "source_image_id": "hitl:Car damages 466",
+    "class": "scratch",
+    "conf": 0.6225689053535461,
+    "bbox_norm": [
+     0.3820476837974181,
+     0.7665200187462319,
+     0.4196218942788408,
+     0.7903417850997287
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 32,
+    "source_image_id": "hitl:Car damages 504",
+    "class": "missing_part",
+    "conf": 0.6515986323356628,
+    "bbox_norm": [
+     0.2553999974177434,
+     0.7344868712263382,
+     0.3327799870417668,
+     0.8135599081572291
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 33,
+    "source_image_id": "hitl:Car damages 598",
+    "class": "missing_part",
+    "conf": 0.6116839647293091,
+    "bbox_norm": [
+     0.7495129523252142,
+     0.5101539846289525,
+     0.804945317219766,
+     0.5836199677018691
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 34,
+    "source_image_id": "hitl:Car damages 633",
+    "class": "broken_part",
+    "conf": 0.666492760181427,
+    "bbox_norm": [
+     0.48622902318050987,
+     0.5301040793364903,
+     0.5862919857627467,
+     0.5871815231611144
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 35,
+    "source_image_id": "hitl:Car damages 701",
+    "class": "paint_chip",
+    "conf": 0.7230572700500488,
+    "bbox_norm": [
+     0.8591287215411558,
+     0.5033338315018984,
+     0.8873750649901488,
+     0.5688930761034243
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 36,
+    "source_image_id": "hitl:Car damages 702",
+    "class": "broken_part",
+    "conf": 0.6733350157737732,
+    "bbox_norm": [
+     0.5569068922052868,
+     0.3241902288989486,
+     0.7416948361906195,
+     0.4318807013681002
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 37,
+    "source_image_id": "hitl:Car damages 709",
+    "class": "broken_part",
+    "conf": 0.6529399752616882,
+    "bbox_norm": [
+     0.16581186271173107,
+     0.3118682363372305,
+     0.5010927537694286,
+     0.41193839831229967
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 38,
+    "source_image_id": "hitl:Car damages 766",
+    "class": "broken_part",
+    "conf": 0.8163207769393921,
+    "bbox_norm": [
+     0.41648053789472245,
+     0.4719385866258965,
+     0.90372824502158,
+     0.8350112521955504
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 39,
+    "source_image_id": "hitl:Car damages 771",
+    "class": "broken_part",
+    "conf": 0.6240528225898743,
+    "bbox_norm": [
+     0.5165105837639596,
+     0.3975906691291841,
+     0.8475082540960521,
+     0.5217015733279943
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 40,
+    "source_image_id": "hitl:Car damages 780",
+    "class": "broken_part",
+    "conf": 0.6907939910888672,
+    "bbox_norm": [
+     0.12155508828329874,
+     0.46301241010148947,
+     0.5833986188981917,
+     0.7287504962671583
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 41,
+    "source_image_id": "hitl:Car damages 780",
+    "class": "broken_part",
+    "conf": 0.6276267170906067,
+    "bbox_norm": [
+     0.1819801730709476,
+     0.47217780852986274,
+     0.3474349442061844,
+     0.5612467828198014
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 42,
+    "source_image_id": "hitl:Car damages 792",
+    "class": "broken_part",
+    "conf": 0.616663932800293,
+    "bbox_norm": [
+     0.05673365826373334,
+     0.4585134461868641,
+     0.6019398082386364,
+     0.8760508692541787
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 43,
+    "source_image_id": "hitl:Car damages 810",
+    "class": "scratch",
+    "conf": 0.7639184594154358,
+    "bbox_norm": [
+     0.11219348475074288,
+     0.4548488847361315,
+     0.19134967333123426,
+     0.5113843367403785
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 44,
+    "source_image_id": "hitl:Car damages 852",
+    "class": "missing_part",
+    "conf": 0.7374158501625061,
+    "bbox_norm": [
+     0.1779641356143652,
+     0.464773302880403,
+     0.2580410622801456,
+     0.5576909145462179
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 45,
+    "source_image_id": "hitl:Car damages 853",
+    "class": "missing_part",
+    "conf": 0.742276132106781,
+    "bbox_norm": [
+     0.8874391352735057,
+     0.616376685651588,
+     0.9331457327797775,
+     0.7098437756091565
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 46,
+    "source_image_id": "hitl:Car damages 867",
+    "class": "broken_part",
+    "conf": 0.7387004494667053,
+    "bbox_norm": [
+     0.0014053821355676569,
+     0.4271498104353329,
+     0.5191980065683628,
+     0.90625
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 47,
+    "source_image_id": "hitl:Car damages 867",
+    "class": "broken_part",
+    "conf": 0.6593306064605713,
+    "bbox_norm": [
+     0.9126188534508617,
+     0.32816874897563375,
+     0.9415439785463023,
+     0.4280367053194202
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 48,
+    "source_image_id": "hitl:Car damages 889",
+    "class": "broken_part",
+    "conf": 0.7234688401222229,
+    "bbox_norm": [
+     0.6787789374693761,
+     0.45060651363756954,
+     0.8853205770565657,
+     0.5789742034268882
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 49,
+    "source_image_id": "hitl:Car damages 901",
+    "class": "scratch",
+    "conf": 0.6720296740531921,
+    "bbox_norm": [
+     0.43931428065283373,
+     0.7388093894887193,
+     0.5172714605564024,
+     0.7876899220119012
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 50,
+    "source_image_id": "hitl:Car damages 917",
+    "class": "paint_chip",
+    "conf": 0.6498829126358032,
+    "bbox_norm": [
+     0.6572678728801448,
+     0.659166527239037,
+     0.6959953706854312,
+     0.6963389292185679
+    ],
+    "juicio": "falso_positivo_del_detector"
+   },
+   {
+    "k": 51,
+    "source_image_id": "hitl:Car damages 928",
+    "class": "broken_part",
+    "conf": 0.771922767162323,
+    "bbox_norm": [
+     0.5471914470818815,
+     0.44882248387192236,
+     0.9651503081105728,
+     0.7795728847974942
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 52,
+    "source_image_id": "hitl:Car damages 971",
+    "class": "missing_part",
+    "conf": 0.7793571352958679,
+    "bbox_norm": [
+     0.6541830311650815,
+     0.7381249543662384,
+     0.8503274668817935,
+     0.8256470867406542
+    ],
+    "juicio": "posible_anotacion_faltante"
+   },
+   {
+    "k": 53,
+    "source_image_id": "hitl:Car damages 990",
+    "class": "broken_part",
+    "conf": 0.6110804677009583,
+    "bbox_norm": [
+     0.1299248736837636,
+     0.41027679797391603,
+     0.5491950789741847,
+     0.7593352634226364
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   },
+   {
+    "k": 54,
+    "source_image_id": "hitl:Car damages 991",
+    "class": "dent",
+    "conf": 0.6098672747612,
+    "bbox_norm": [
+     0.45156600288722826,
+     0.6039213957609953,
+     0.6619987686820652,
+     0.8552929207130715
+    ],
+    "juicio": "granularidad_distinta_misma_zona"
+   }
+  ]
+ },
+ "objetos_anotados_val_test": 2715,
+ "tasa_estimada_anotacion_faltante": 0.003683241252302026,
+ "nota_tasa": "cota inferior: el detector solo propone una parte de los daños; los conflictos de clase confiados (14 en val+test) se reportan aparte sin juicio"
+}

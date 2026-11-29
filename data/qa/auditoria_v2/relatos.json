@@ -1,0 +1,56 @@
+{
+ "diagnostico": "relatos plantillados: el texto exacto de test aparece casi siempre en train; un clasificador de texto puede memorizar las plantillas",
+ "esqueletos_unicos": 256,
+ "n_relatos": 8468,
+ "plantillas_unicas": 128,
+ "textos_test": 240,
+ "textos_test_vistos_en_train": 120,
+ "textos_unicos": 960,
+ "textos_validation": 200,
+ "textos_validation_vistos_en_train": 102,
+ "tipos": 46,
+ "tokens": 130827,
+ "top_esqueletos": [
+  [
+   "Es correcto afirmar que el vehículo presenta <DAÑO>. Se describe el estado visible.",
+   117
+  ],
+  [
+   "Respecto al daño mostrado, no es correcto afirmar que el vehículo no presenta <DAÑO>. Esta descripción corresponde al daño observado.",
+   109
+  ],
+  [
+   "En la fotografía del vehículo, el vehículo presenta <DAÑO>.",
+   100
+  ],
+  [
+   "No es correcto afirmar que el vehículo no presenta <DAÑO>.",
+   98
+  ],
+  [
+   "En esta descripción, el vehículo presenta <DAÑO>. La observación se refiere al vehículo.",
+   95
+  ],
+  [
+   "El vehículo presenta <DAÑO>. Esta descripción corresponde al daño observado.",
+   94
+  ],
+  [
+   "Sobre el estado visible, el vehículo no está libre de <DAÑO>. La observación se refiere al vehículo.",
+   94
+  ],
+  [
+   "Respecto al daño mostrado, no es correcto afirmar que el vehículo no presenta <DAÑO>. Se describe el estado visible.",
+   92
+  ],
+  [
+   "Según la evidencia visual, el vehículo presenta <DAÑO>. Se describe el estado visible.",
+   92
+  ],
+  [
+   "En la imagen, no es correcto afirmar que el vehículo no presenta <DAÑO>.",
+   92
+  ]
+ ],
+ "ttr": 0.0003516093772692181
+}

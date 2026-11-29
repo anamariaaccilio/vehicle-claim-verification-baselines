@@ -1,0 +1,117 @@
+{
+ "modelo_embeddings": "facebook/dinov2-small (Apache-2.0), token CLS normalizado",
+ "n_fuentes": 807,
+ "pares_candidatos": 20,
+ "pares_entre_particiones": 10,
+ "pares_entre_particiones_detalle": [
+  {
+   "a": "hitl:Car damages 1180",
+   "b": "hitl:Car damages 495",
+   "coseno_dinov2": 0.977488100528717,
+   "hamming_dhash128": 45,
+   "hamming_phash64": 24,
+   "mismo_grupo": false,
+   "split_a": "validation",
+   "split_b": "train"
+  },
+  {
+   "a": "hitl:Car damages 1160",
+   "b": "hitl:Car damages 1188",
+   "coseno_dinov2": 0.9667996764183044,
+   "hamming_dhash128": 42,
+   "hamming_phash64": 22,
+   "mismo_grupo": false,
+   "split_a": "validation",
+   "split_b": "train"
+  },
+  {
+   "a": "hitl:Car damages 1271",
+   "b": "hitl:Car damages 204",
+   "coseno_dinov2": 0.9104659557342529,
+   "hamming_dhash128": 17,
+   "hamming_phash64": 8,
+   "mismo_grupo": false,
+   "split_a": "train",
+   "split_b": "test"
+  },
+  {
+   "a": "hitl:Car damages 1074",
+   "b": "hitl:Car damages 1275",
+   "coseno_dinov2": 0.8632857799530029,
+   "hamming_dhash128": 26,
+   "hamming_phash64": 10,
+   "mismo_grupo": false,
+   "split_a": "train",
+   "split_b": "test"
+  },
+  {
+   "a": "hitl:Car damages 1083",
+   "b": "hitl:Car damages 206",
+   "coseno_dinov2": 0.8286484479904175,
+   "hamming_dhash128": 23,
+   "hamming_phash64": 8,
+   "mismo_grupo": false,
+   "split_a": "train",
+   "split_b": "test"
+  },
+  {
+   "a": "hitl:Car damages 1082",
+   "b": "hitl:Car damages 251",
+   "coseno_dinov2": 0.8166333436965942,
+   "hamming_dhash128": 38,
+   "hamming_phash64": 10,
+   "mismo_grupo": false,
+   "split_a": "test",
+   "split_b": "train"
+  },
+  {
+   "a": "hitl:Car damages 483",
+   "b": "hitl:Car damages 488",
+   "coseno_dinov2": 0.7557224631309509,
+   "hamming_dhash128": 22,
+   "hamming_phash64": 8,
+   "mismo_grupo": false,
+   "split_a": "train",
+   "split_b": "test"
+  },
+  {
+   "a": "hitl:Car damages 1083",
+   "b": "hitl:Car damages 1275",
+   "coseno_dinov2": 0.7050358057022095,
+   "hamming_dhash128": 28,
+   "hamming_phash64": 6,
+   "mismo_grupo": false,
+   "split_a": "train",
+   "split_b": "test"
+  },
+  {
+   "a": "hitl:Car damages 1195",
+   "b": "hitl:Car damages 403",
+   "coseno_dinov2": 0.6711283326148987,
+   "hamming_dhash128": 42,
+   "hamming_phash64": 10,
+   "mismo_grupo": false,
+   "split_a": "validation",
+   "split_b": "train"
+  },
+  {
+   "a": "hitl:Car damages 1331",
+   "b": "hitl:Car damages 286",
+   "coseno_dinov2": 0.33313828706741333,
+   "hamming_dhash128": 32,
+   "hamming_phash64": 10,
+   "mismo_grupo": false,
+   "split_a": "test",
+   "split_b": "train"
+  }
+ ],
+ "pares_misma_particion_distinto_grupo": 10,
+ "umbral_coseno": 0.95,
+ "umbral_dhash128": 12,
+ "umbral_phash64": 10,
+ "vecino_mas_cercano_otra_particion": {
+  "max": 0.977488100528717,
+  "p50": 0.7953530550003052,
+  "p99": 0.9192490577697754
+ }
+}

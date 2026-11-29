@@ -1,0 +1,13 @@
+# Benchmark v4 = v3 congelado + correcciones de la auditoría v2 (uafeg/docs/auditoria_dataset_v2.md).
+# No regenera imágenes de v3: se aplica al construir los EvidencePackets v2.
+benchmark_version: "4.0.0"
+base: benchmark_v3
+exclude_sources:
+  # Mismo vehículo y escena que una fuente de train (data/qa/auditoria_v2/inspeccion_automatica.json)
+  "hitl:Car damages 1180": "gemelo de train hitl:Car damages 495 (coseno DINOv2 0.977)"
+  "hitl:Car damages 1160": "gemelo de train hitl:Car damages 1188 (coseno DINOv2 0.967)"
+null_image_quality_fields: [file_size_bytes, file_format]
+external_test_container: {format: PNG, compress_level: 9, metadata: none, applies_to_original: true}
+narratives:
+  train_paraphrases: true          # solo para ajustar el NLI (Fase C2)
+  external_test_templates: held_out  # plantillas nuevas, nunca vistas en v3

@@ -1,0 +1,181 @@
+{
+ "b0_usa_tamano": false,
+ "consumo_por_sistemas": {
+  "B0 (reglas)": "src.fusion.features.build_feature_vector: ver campo b0_usa_tamano",
+  "file_size_bytes / file_format": "guardados en ImageQuality del EvidencePacket pero NO leídos por uafeg.thesis_graph (nodo source = resolución, nitidez, exposición, q, s) ni por flat_features"
+ },
+ "contenedor_por_condicion": {
+  "C0": {
+   "bytes_per_pixel_mediana": 2.0786226833927004,
+   "extensiones": {
+    "jpg": 81,
+    "png": 726
+   }
+  },
+  "C1": {
+   "bytes_per_pixel_mediana": 2.0786226833927004,
+   "extensiones": {
+    "jpg": 81,
+    "png": 726
+   }
+  },
+  "C2": {
+   "bytes_per_pixel_mediana": 2.1013494455902832,
+   "extensiones": {
+    "jpg": 92,
+    "png": 715
+   }
+  },
+  "C3": {
+   "bytes_per_pixel_mediana": 1.4058299233338036,
+   "extensiones": {
+    "png": 807
+   }
+  },
+  "C4": {
+   "bytes_per_pixel_mediana": 1.4042701798410706,
+   "extensiones": {
+    "png": 807
+   }
+  },
+  "C5": {
+   "bytes_per_pixel_mediana": 1.4058299233338036,
+   "extensiones": {
+    "png": 807
+   }
+  },
+  "C6": {
+   "bytes_per_pixel_mediana": 2.0786226833927004,
+   "extensiones": {
+    "jpg": 81,
+    "png": 726
+   }
+  },
+  "C8": {
+   "bytes_per_pixel_mediana": 1.2594808995687,
+   "extensiones": {
+    "jpg": 807,
+    "png": 1614
+   }
+  },
+  "C9": {
+   "bytes_per_pixel_mediana": 0.40233932865047617,
+   "extensiones": {
+    "png": 269
+   }
+  }
+ },
+ "dirigida_C8_vs_original": {
+  "contenedor (tamaño, bytes/píxel, extensión, chunks, EXIF)": {
+   "accuracy": 0.9696969696969697,
+   "balanced_accuracy": 0.9696969696969697,
+   "chance_balanced_accuracy": 0.5,
+   "majority_accuracy": 0.5
+  },
+  "geometría (ancho, alto, aspecto)": {
+   "accuracy": 0.7287878787878788,
+   "balanced_accuracy": 0.7287878787878788,
+   "chance_balanced_accuracy": 0.5,
+   "majority_accuracy": 0.5
+  }
+ },
+ "dirigida_editada_vs_original": {
+  "contenedor (tamaño, bytes/píxel, extensión, chunks, EXIF)": {
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "chance_balanced_accuracy": 0.5,
+   "majority_accuracy": 0.5
+  },
+  "geometría (ancho, alto, aspecto)": {
+   "accuracy": 0.5,
+   "balanced_accuracy": 0.5,
+   "chance_balanced_accuracy": 0.5,
+   "majority_accuracy": 0.5
+  }
+ },
+ "features": [
+  "aspect",
+  "bytes_per_pixel",
+  "ext_jpg",
+  "ext_png",
+  "file_bytes",
+  "has_exif",
+  "has_image",
+  "has_text",
+  "has_text_chunk",
+  "height",
+  "mode_rgba",
+  "n_idat",
+  "text_chars",
+  "text_words",
+  "width"
+ ],
+ "n_train": 6428,
+ "n_validation": 1256,
+ "targets": {
+  "clase": {
+   "contenedor (tamaño, bytes/píxel, extensión, chunks, EXIF)": {
+    "accuracy": 0.6926751592356688,
+    "balanced_accuracy": 0.665185691501481,
+    "chance_balanced_accuracy": 0.3333333333333333,
+    "majority_accuracy": 0.43789808917197454
+   },
+   "geometría (ancho, alto, aspecto)": {
+    "accuracy": 0.6257961783439491,
+    "balanced_accuracy": 0.5813294600136705,
+    "chance_balanced_accuracy": 0.3333333333333333,
+    "majority_accuracy": 0.43789808917197454
+   },
+   "longitud del relato (caracteres, palabras)": {
+    "accuracy": 0.535828025477707,
+    "balanced_accuracy": 0.4954203691045796,
+    "chance_balanced_accuracy": 0.3333333333333333,
+    "majority_accuracy": 0.43789808917197454
+   },
+   "presencia de modalidades": {
+    "accuracy": 0.6130573248407644,
+    "balanced_accuracy": 0.6090225563909774,
+    "chance_balanced_accuracy": 0.3333333333333333,
+    "majority_accuracy": 0.43789808917197454
+   },
+   "todos los metadatos": {
+    "accuracy": 0.8248407643312102,
+    "balanced_accuracy": 0.8443939393939394,
+    "chance_balanced_accuracy": 0.3333333333333333,
+    "majority_accuracy": 0.43789808917197454
+   }
+  },
+  "condicion": {
+   "contenedor (tamaño, bytes/píxel, extensión, chunks, EXIF)": {
+    "accuracy": 0.482484076433121,
+    "balanced_accuracy": 0.4351515151515152,
+    "chance_balanced_accuracy": 0.1,
+    "majority_accuracy": 0.2627388535031847
+   },
+   "geometría (ancho, alto, aspecto)": {
+    "accuracy": 0.3479299363057325,
+    "balanced_accuracy": 0.2087878787878788,
+    "chance_balanced_accuracy": 0.1,
+    "majority_accuracy": 0.2627388535031847
+   },
+   "longitud del relato (caracteres, palabras)": {
+    "accuracy": 0.3479299363057325,
+    "balanced_accuracy": 0.21545454545454543,
+    "chance_balanced_accuracy": 0.1,
+    "majority_accuracy": 0.2627388535031847
+   },
+   "presencia de modalidades": {
+    "accuracy": 0.43789808917197454,
+    "balanced_accuracy": 0.3,
+    "chance_balanced_accuracy": 0.1,
+    "majority_accuracy": 0.2627388535031847
+   },
+   "todos los metadatos": {
+    "accuracy": 0.6353503184713376,
+    "balanced_accuracy": 0.5993939393939394,
+    "chance_balanced_accuracy": 0.1,
+    "majority_accuracy": 0.2627388535031847
+   }
+  }
+ }
+}
