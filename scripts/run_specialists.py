@@ -33,8 +33,10 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-MANIFEST = ROOT / "data/manifests/benchmark_v3/manifest.jsonl"
-OUT = ROOT / "artifacts/specialists"
+import os  # noqa: E402
+# Overrides (v2): another manifest (p. ej. el test final externo) y otra carpeta de salida; por defecto, v3 oficial.
+MANIFEST = Path(os.environ.get("UAFEG_MANIFEST", ROOT / "data/manifests/benchmark_v3/manifest.jsonl"))
+OUT = Path(os.environ.get("UAFEG_SPEC_OUT", ROOT / "artifacts/specialists"))
 SEED = 0
 
 

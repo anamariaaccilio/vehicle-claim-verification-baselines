@@ -98,8 +98,9 @@ class ImageQuality(BaseModel):
     width: int
     height: int
     aspect_ratio: float
-    file_size_bytes: int
-    file_format: str
+    file_size_bytes: Optional[int] = None
+    file_format: Optional[str] = None
+    """v4: nulos en los packets v2 (huella de generación, ver uafeg/docs/auditoria_dataset_v2.md)."""
     laplacian_variance: Optional[float] = None
     is_corrupted: bool = False
     # Calidad de fuente de la tesis: q = resolucion x nitidez x exposicion, y s
