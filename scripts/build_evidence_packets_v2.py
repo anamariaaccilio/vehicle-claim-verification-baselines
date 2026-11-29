@@ -170,7 +170,8 @@ def build_packets():
     inpaint = {r["image_sha256"]: r for r in jl(INPAINT)}
     vis_prov = json.loads((VIS / "visual.provenance.json").read_text()) if (VIS / "visual.provenance.json").exists() else {}
     by_split = defaultdict(list)
-    rows = [(c, c["split"]) for c in claims_v4()] + ([(c, "test_final") for c in jl(EXT)] if EXT.exists() else [])
+    with_final = EXT.exists() and not os.environ.get("UAFEG_V2_WITHOUT_FINAL")
+    rows = [(c, c["split"]) for c in claims_v4()] + ([(c, "test_final") for c in jl(EXT)] if with_final else [])
     missing = defaultdict(int)
     for c, split in sorted(rows, key=lambda t: t[0]["claim_id"]):
         record = ClaimRecord.model_validate(c)
