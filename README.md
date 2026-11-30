@@ -59,7 +59,7 @@ Sobre cada fuente se generan escenarios controlados. **No son expedientes reales
 
 C10 no es una cuarta clase de entrenamiento: se reserva para medir comportamiento fuera de distribución y se reporta aparte.
 
-**v3 es la versión oficial y está congelada** (9.275 reclamos sobre las 807 fuentes; `READY_FOR_MODELS = YES`, criterios de validez C2–C5 aplicados: 552 reclamos AMBIGUOS conservados y analizados con y sin ellos). v2 (226 reclamos) queda como histórica.
+**v3 es la versión oficial y está congelada** (9.275 reclamos sobre las 807 fuentes; `READY_FOR_MODELS = YES`, criterios de validez C2 a C5 aplicados: 552 reclamos AMBIGUOS conservados y analizados con y sin ellos). v2 (226 reclamos) queda como histórica.
 
 Las auditorías comprueban tres cosas antes de permitir entrenar:
 
@@ -77,8 +77,8 @@ Dos limitaciones honestas: muchas manipulaciones son muy pequeñas en proporció
 | Especialista visual | YOLOv8n-seg ajustado en HITL train (val para early stopping), Kaggle GPU T4 | Jocher et al., Ultralytics, 2023 | Entrenado; inferencia sobre las 5 240 imágenes |
 | Validación externa visual | CarDD (espejo Kaggle CC BY-NC 4.0, solo cajas) | Wang, Li y Wu, IEEE T-ITS 2023 | Evaluado (mAP de caja); mAP de máscara NOT_RUN |
 | Especialista forense | TruFor, pesos oficiales, `weights_only=True`, resolución nativa, Kaggle GPU | Guillaro et al., CVPR 2023 | Ejecutado sobre las 5 240 imágenes |
-| Calidad de imagen | resolución × nitidez Laplaciana × exposición | — | Ejecutado |
-| Confiabilidad r | medida en validación por especialista (`data/specialists/reliability_v3.json`) | — | Medida |
+| Calidad de imagen | resolución × nitidez Laplaciana × exposición | -- | Ejecutado |
+| Confiabilidad r | medida en validación por especialista (`data/specialists/reliability_v3.json`) | -- | Medida |
 | B8 | Qwen2-VL-2B-Instruct congelado, zero-shot, Kaggle GPU | Wang et al., 2024 | Ejecutado (val y test) |
 | Comparador sin grafo | DeepSets | Zaheer et al., NeurIPS 2017 | Entrenado (repo uafeg) |
 | Atención sobre el grafo | GATv2 | Brody, Alon y Yahav, ICLR 2022 | **Fuera del alcance final**: no se entrena ni evalúa |
@@ -100,7 +100,7 @@ Dos limitaciones honestas: muchas manipulaciones son muy pequeñas en proporció
 | Forense TruFor | AUROC C3 vs C0 (val, imágenes) | 0.889 |
 | Forense TruFor | AUROC C4 vs C0 (val, imágenes) | 0.544 |
 | Forense TruFor | AUROC C5 vs C0 (val, imágenes) | 0.889 |
-| | AUROC C3–C5 vs C0 (val) | 0.774 |
+| | AUROC C3 a C5 vs C0 (val) | 0.774 |
 
 <!-- SPECIALISTS:END -->
 
@@ -198,7 +198,7 @@ La revisión con personas queda como trabajo futuro. La herramienta, las instruc
 |---|---|
 | `fetch_hitl_pilot.py`, `prepare_hitl_pilot.py`, `fetch_hitl_full.py` | Descarga y preparación de las fotos HITL (con recibos SHA-256 en `data/`) |
 | `build_claim_benchmark.py`, `build_benchmark_v2.py`, `build_benchmark_v3.py` | Construcción de las versiones del benchmark (v3 es la oficial) |
-| `apply_v3_validity_criteria.py`, `check_splits.py` | Criterios de validez C2–C5 y control de fugas entre particiones |
+| `apply_v3_validity_criteria.py`, `check_splits.py` | Criterios de validez C2 a C5 y control de fugas entre particiones |
 | `audit_benchmark_v2.py`, `audit_benchmark_v3_pixels.py`, `summarize_benchmark_qa.py`, `build_review_sample.py` | QA medida (salida en `reports/` y `data/qa/`) y muestra para revisión humana del benchmark |
 | `prepare_damage_specialist_data.py`, `train_damage_specialist.py` | Datos y entrenamiento local del especialista visual (el final se entrenó en Kaggle) |
 | `run_specialists.py`, `build_evidence_packets.py` | Especialistas, confiabilidad r y `EvidencePacket` |
