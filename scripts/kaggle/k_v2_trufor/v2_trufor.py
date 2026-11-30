@@ -41,7 +41,11 @@ def quality_factors(rgb):
 def encode_mask(m): return base64.b64encode(np.packbits(m.astype(np.uint8), axis=None).tobytes()).decode()
 # ---------------------------------------------------------------- TruFor on the external test images only
 sums = dict(l.split()[::-1] for l in find("trufor_SHA256SUMS")[0].read_text().splitlines() if l.strip())
-with tarfile.open(find("trufor_lib.tar.gz")[0]) as t: t.extractall(T)
+_t = glob.glob("/kaggle/input/**/trufor_lib.tar.gz", recursive=True)
+if _t:
+    with tarfile.open(_t[0]) as t: t.extractall(T)
+else:  # Kaggle descomprime los .tar.gz al subirlos
+    shutil.copytree(find("lib/config/trufor_ph3.yaml")[0].parents[2], T / "TruFor_train_test")
 wz = T / "TruFor_weights.zip"
 subprocess.run(["curl", "-sSL", "-o", str(wz), "https://www.grip.unina.it/download/prog/TruFor/TruFor_weights.zip"], check=True)
 assert sha(wz) == sums["TruFor_weights.zip"]
