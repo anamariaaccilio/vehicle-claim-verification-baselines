@@ -166,7 +166,7 @@ Pruebas, comprobación de los benchmarks sin regenerarlos y objetivos de la vers
 make test                                                     # tests de este repositorio
 env -u PYTHONPATH .venv/bin/python scripts/build_benchmark_v3.py --check --verify-images
 env -u PYTHONPATH .venv/bin/python scripts/build_test_final_externo.py check
-make reproduce    # tablas, figuras e informe de la versión final (se delega en ../uafeg)
+make reproduce    # tablas LaTeX e informe de la versión final (se delega en ../uafeg)
 make demo         # demo web de UAFEG
 make hitl         # análisis de la revisión humana
 ```
