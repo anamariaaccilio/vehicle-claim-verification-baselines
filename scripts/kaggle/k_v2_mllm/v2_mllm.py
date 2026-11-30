@@ -9,6 +9,12 @@ from PIL import Image
 W = Path("/kaggle/working")
 casos = json.loads(Path(sorted(glob.glob("/kaggle/input/**/casos_mllm.json", recursive=True))[0]).read_text())
 base = Path(sorted(glob.glob("/kaggle/input/**/casos_mllm.json", recursive=True))[0]).parent
+if not (base / "img").exists():
+    import tarfile
+    t = sorted(glob.glob("/kaggle/input/**/img.tar", recursive=True))
+    if t:
+        with tarfile.open(t[0]) as tf: tf.extractall("/kaggle/tmp/mllm")
+        base = Path("/kaggle/tmp/mllm")
 from huggingface_hub import model_info
 CANDS = ["Qwen/Qwen2.5-VL-7B-Instruct", "Qwen/Qwen2.5-VL-3B-Instruct", "Qwen/Qwen2-VL-2B-Instruct"]
 lic = {}
