@@ -38,10 +38,10 @@ EXT = ROOT / "data/manifests/test_final_externo/manifest.jsonl"
 V4 = yaml.safe_load((ROOT / "configs/benchmark_v4.yaml").read_text())
 SPEC = ROOT / "artifacts/specialists"
 SPEC_EXT = ROOT / "artifacts/specialists_v2/test_final"
-VIS = Path(os.environ.get("UAFEG_V2_VISUAL", ROOT / "artifacts/specialists_v2/visual"))
+VIS = ROOT / os.environ.get("UAFEG_V2_VISUAL", "artifacts/specialists_v2/visual")
 NARR_V2 = os.environ.get("UAFEG_V2_NARRATIVE")  # carpeta con narrative.jsonl v2 (NLI ajustado), si se eligió en validación
 INPAINT = ROOT / "artifacts/specialists_v2/forensic_inpaint/forensic_inpaint.jsonl"
-OUT = Path(os.environ.get("UAFEG_V2_PACKETS_OUT", ROOT / "artifacts/packets/v2"))
+OUT = ROOT / os.environ.get("UAFEG_V2_PACKETS_OUT", "artifacts/packets/v2")
 RELIABILITY = OUT / "reliability_v2.json"
 DENIAL = {"C1", "C5"}
 

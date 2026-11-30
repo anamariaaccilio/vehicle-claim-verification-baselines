@@ -12,7 +12,18 @@ def find(p):
     h = sorted(glob.glob(f"/kaggle/input/**/{p}", recursive=True))
     if not h: raise SystemExit(f"not found: {p}")
     return Path(h[0])
-code = find("src/narrative/assertions.py").parents[2]
+import tarfile
+if not glob.glob("/kaggle/input/**/src/narrative/assertions.py", recursive=True):
+    for t in glob.glob("/kaggle/input/**/*.tar", recursive=True):
+        if Path(t).name in ("src.tar", "configs.tar"):
+            with tarfile.open(t) as tf: tf.extractall(Path("/kaggle/tmp/code"))
+    hits = glob.glob("/kaggle/tmp/code/**/src/narrative/assertions.py", recursive=True)
+    code = Path(hits[0]).parents[2]
+    if not (code / "configs/labels.yaml").exists():
+        cfg = glob.glob("/kaggle/tmp/code/**/labels.yaml", recursive=True)[0]
+        (code / "configs").mkdir(exist_ok=True); Path(code / "configs/labels.yaml").write_text(Path(cfg).read_text())
+else:
+    code = find("src/narrative/assertions.py").parents[2]
 sys.path.insert(0, str(code))
 from src.narrative.assertions import build_assertion, split_sentences, CANONICAL_DAMAGE_CLASSES
 from src.narrative.nli_extractor import load_hypotheses
