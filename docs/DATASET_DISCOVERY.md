@@ -29,7 +29,7 @@ Los nombres de carpetas están invertidos respecto al contenido:
 
 Se verificaron ambos meta.json reales; no se eligió el subconjunto solo por su nombre. Para daños, todas las imágenes suman 536.824.090 bytes y sus anotaciones 17.215.402 bytes; las máscaras no son necesarias para el lector de polígonos del piloto.
 
-El adapter COCO preexistente presupone otra exportación y fusiona anotaciones bajo el primer path cuando se repite la fuente. Una prueba sintética confirmó ese comportamiento. No se usa para estos archivos. Se conserva para compatibilidad y queda pendiente corregirlo/verificarlo antes de usarlo en otra exportación.
+El adapter COCO preexistente presupone otra exportación y fusiona anotaciones bajo el primer path cuando se repite la fuente. Una prueba sintética confirmó ese comportamiento. No se usa para estos archivos. Se conserva para compatibilidad y debe corregirse y verificarse antes de usarlo con otra exportación.
 
 ## Piloto real obtenido
 
@@ -63,10 +63,12 @@ env -u PYTHONPATH OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 .venv/bin/python -m pytest
 
 Los scripts verifican artefactos existentes y rechazan sobrescribir contenido diferente. El fetch comprueba archivos descargados y también ZIP de un solo miembro devueltos por Kaggle. La primera descarga exploratoria detectó este formato ZIP y falló por tamaño; se corrigió el manejo del transporte y se completó/verificó el piloto, sin aceptar archivos truncados.
 
-## Alcance científico pendiente
+## Alcance de este piloto
 
 Son imágenes con anotaciones de daños, no expedientes de seguros con narrativas y veredictos de fraude. No se asignaron labels SUPPORTED/SUSPICIOUS/INSUFFICIENT a partir de daño visible. Para construir el benchmark de reclamos faltan narrativas/control de condiciones, reglas de etiquetado validadas y auditoría de shortcuts.
 
 `benchmark.lock.json` de UAFEG mantiene manifest/splits/packets del benchmark en null: el manifest de imágenes de este piloto no debe hacerse pasar por el benchmark compartido de reclamos. El commit canónico se actualiza para registrar el lector de ingestión. No hay nuevos resultados B0–B8/P1/P2.
 
-Próxima acción experimental: ampliar a las 814 imágenes de daños con la misma procedencia/versionado, auditar duplicados y definir el benchmark de reclamos antes de congelar el test set. No mezclar mirrors de HITL o CarDD como si fueran datasets independientes.
+Pasos que siguieron: ampliar a las 814 imágenes de daños con la misma procedencia/versionado, auditar duplicados y definir el benchmark de reclamos antes de congelar el test set. No mezclar mirrors de HITL o CarDD como si fueran datasets independientes.
+
+**Estado final.** Esos pasos se completaron: el benchmark v3 tiene 807 fuentes y 9 275 reclamos con auditoría de duplicados y de atajos, y la evaluación confirmatoria se hizo en un test final externo sellado con fotos de CarDD (ver `README.md`).

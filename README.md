@@ -184,11 +184,12 @@ Los protocolos que fijan reglas y no se regeneran están en la raíz: [el contra
 
 ## Licencias
 
-- Código: el repositorio todavía no declara una licencia; elegirla le corresponde a la autora.
-- Datos: Humans in the Loop *Car Parts and Car Damages* (CC0 1.0) y CarDD (CC BY-NC 4.0, solo uso no comercial; ver `data/EXTERNAL_DATA.md`).
+- Código: licencia MIT (`LICENSE`), © 2026 Ana María Accilio Villanueva.
+- Datos: conservan su licencia original y no quedan cubiertos por la licencia MIT.
+  - Humans in the Loop, *Car Parts and Car Damages* (CC0 1.0): fotos de train y validación (https://humansintheloop.org/resources/datasets/car-parts-and-car-damages-dataset/).
+  - CarDD (CC BY-NC 4.0, solo uso no comercial y con atribución): fotos del test final. Cita: Wang, X., Li, W. y Wu, Z. (2023). CarDD: A New Dataset for Vision-Based Car Damage Detection. *IEEE Transactions on Intelligent Transportation Systems*, 24(7). https://doi.org/10.1109/TITS.2023.3258480 Ver `data/EXTERNAL_DATA.md`.
 - Modelos de terceros: Ultralytics YOLO (AGPL-3.0), TruFor (licencia de investigación no comercial de GRIP-UNINA), xlm-roberta-large-xnli (MIT), Qwen2.5-VL-7B-Instruct (Apache-2.0).
 
 ## Cómo citar
 
-Ver la sección "Cómo citar" de [`uafeg/README.md`](../uafeg/README.md). Si usa el benchmark, cite también Humans in the Loop y CarDD (Wang, Li y Wu, IEEE T-ITS 2023).
-
+Accilio Villanueva, A. M. (2026). *Grafos de evidencia multimodal conscientes de incertidumbre para la verificación robusta de reclamos de seguros vehiculares*. Tesis de bachiller, Universidad de Ingeniería y Tecnología (UTEC), Lima. Asesora: Ariana Villegas Suárez. BibTeX en [`uafeg/README.md`](../uafeg/README.md#cómo-citar). Si usa el benchmark, cite también Humans in the Loop y CarDD (sección «Licencias»).

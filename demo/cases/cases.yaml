@@ -19,8 +19,8 @@ cases:
     expected_condition: SUPPORTED
     notes: >
       Requiere una imagen real del dataset HITL con una abolladura visible
-      en la puerta. No disponible hasta que data/raw/hitl/ este poblado y
-      se elija/copie una imagen a esta ruta.
+      en la puerta, copiada a esta ruta. Las fotos no se versionan; si falta,
+      demo/cases_loader.py marca el caso como no disponible.
 
   - case_id: CASE02
     title: "NARRATIVE CONTRADICTION: la narrativa declara un danio distinto al observado"
@@ -29,8 +29,8 @@ cases:
     expected_condition: SUSPICIOUS
     notes: >
       Reutiliza la MISMA imagen de CASE01 (abolladura) con una narrativa
-      que declara un tipo de danio distinto (corrosion). Misma dependencia
-      pendiente que CASE01.
+      que declara un tipo de danio distinto (corrosion). Usa la misma imagen
+      local que CASE01.
 
   - case_id: CASE03
     title: "MISSING TEXT: imagen disponible, narrativa vacia"
@@ -38,7 +38,7 @@ cases:
     image_path: demo/cases/assets/case01_clean.jpg
     expected_condition: INSUFFICIENT
     notes: >
-      Requiere la imagen de CASE01. Misma dependencia pendiente.
+      Usa la misma imagen local que CASE01.
 
   - case_id: CASE04
     title: "MISSING IMAGE: narrativa disponible, sin fotografia"
@@ -55,9 +55,8 @@ cases:
     image_path: demo/cases/assets/case01_clean_gaussian_blur.jpg
     expected_condition: INSUFFICIENT
     notes: >
-      Generar con scripts/create_demo_variants.py a partir de
-      case01_clean.jpg una vez exista (transformacion gaussian_blur).
-      Pendiente del dataset.
+      Se genera con scripts/create_demo_variants.py a partir de
+      case01_clean.jpg (transformacion gaussian_blur).
 
   - case_id: CASE06
     title: "BENIGN JPEG: misma imagen valida recomprimida"
@@ -65,5 +64,5 @@ cases:
     image_path: demo/cases/assets/case01_clean_jpeg_recompress.jpg
     expected_condition: SUPPORTED
     notes: >
-      Generar con scripts/create_demo_variants.py a partir de
-      case01_clean.jpg (transformacion jpeg_recompress). Pendiente del dataset.
+      Se genera con scripts/create_demo_variants.py a partir de
+      case01_clean.jpg (transformacion jpeg_recompress).

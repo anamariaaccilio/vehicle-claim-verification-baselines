@@ -26,21 +26,23 @@ Los Claim mínimos del schema 0.1.0 siguen siendo construibles con sus campos de
 
 ## Taxonomía canónica C0–C10
 
-Fuente: tabla proporcionada por la usuaria y autorizada como canónica el 2026-10-02. No existía la ruta indicada `UAFEG_Tesis_Asesora/secciones/capitulo4.tex`; se buscó también en Documentos y Descargas. No se afirma que se verificó contra el .tex. El PDF de migración contenía referencias parciales compatibles, no la tabla completa. Cotejo con la tesis pendiente cuando esté disponible.
+Fuente: tabla proporcionada por la usuaria y autorizada como canónica el 2026-10-02. No existía la ruta indicada `UAFEG_Tesis_Asesora/secciones/capitulo4.tex`; se buscó también en Documentos y Descargas. No se afirma que se verificó contra el .tex. El PDF de migración contenía referencias parciales compatibles, no la tabla completa. Las condiciones definitivas son las de `configs/benchmark_v3.yaml`.
+
+> **Estado final.** La tabla describe esta primera versión. En el benchmark v3 (`src/data/benchmark_v3.py`) se implementaron todas las condiciones: C2 sustituye la foto por la de otro expediente del mismo split, C3 copia y pega una región de 24×24 fuera de las máscaras de daño, C4 aplica inpainting Telea al polígono de daño más pequeño, C5 combina C3 con una negación narrativa, C8 suma redimensionado 1.25 y recorte del 5 % y C10 invierte el color de una región, reservada a test.
 
 | CONDITION | DESCRIPTION / EXPECTED SEMANTICS | INPUT MODIFICATION | LABEL | IMPLEMENTATION STATUS |
 |---|---|---|---|---|
 | C0 | Control: Narrativa compatible + imagen original | Ninguna; narrativa derivada de clases anotadas | SUPPORTED | IMPLEMENTED |
 | C1 | Semántica: Daño declarado incompatible con lo observado | Negación explícita de una clase de daño realmente anotada | SUSPICIOUS | IMPLEMENTED |
-| C2 | Semántica: Sustitución por imagen de otro expediente | Imagen donante del mismo split; pendiente protocolo de sustitución y validación semántica | SUSPICIOUS | NOT IMPLEMENTED |
-| C3 | Forense: Copy-move o splice localizado | Pendiente composición localizada con máscara trazable; cualquier donor del mismo split | SUSPICIOUS | NOT IMPLEMENTED |
-| C4 | Forense: Inpainting o eliminación de daño | Pendiente eliminación verificada de daño; no basta aplicar relleno arbitrario | SUSPICIOUS | NOT IMPLEMENTED |
+| C2 | Semántica: Sustitución por imagen de otro expediente | Imagen donante del mismo split; sin protocolo de sustitución en esta versión (implementado en v3) | SUSPICIOUS | NOT IMPLEMENTED |
+| C3 | Forense: Copy-move o splice localizado | Composición localizada con máscara trazable, no incluida en esta versión (implementada en v3) | SUSPICIOUS | NOT IMPLEMENTED |
+| C4 | Forense: Inpainting o eliminación de daño | Eliminación verificada de daño, no incluida en esta versión (implementada en v3); no basta aplicar relleno arbitrario | SUSPICIOUS | NOT IMPLEMENTED |
 | C5 | Combinada: Contradicción narrativa + manipulación visual | Depende de una manipulación C3/C4 validada y contradicción real | SUSPICIOUS | NOT IMPLEMENTED |
 | C6 | Ausencia: Narrativa ausente | narrative_text=null; imagen original conservada | INSUFFICIENT | IMPLEMENTED |
 | C7 | Ausencia: Imagen ausente | image_path=null; narrativa C0 conservada | INSUFFICIENT | IMPLEMENTED |
-| C8 | Control: JPEG, redimensionado o recorte benigno | JPEG quality=95 sin resize/crop; solo se emite si PSNR>=35 dB. Resize/crop pendientes | SUPPORTED | PARTIAL |
+| C8 | Control: JPEG, redimensionado o recorte benigno | JPEG quality=95 sin resize/crop; solo se emite si PSNR>=35 dB. Resize y crop se agregaron en v3 | SUPPORTED | PARTIAL |
 | C9 | Degradación: Desenfoque o calidad insuficiente | Gaussian blur de radio 0.15*min(width,height); emisión solo con varianza Laplaciana<=1 | INSUFFICIENT | IMPLEMENTED |
-| C10 | Estrés OOD: Manipulación no vista durante el entrenamiento | Pendiente reservar familia de manipulación fuera de train; OOD no es cuarta clase de decisión corriente | OOD | NOT IMPLEMENTED |
+| C10 | Estrés OOD: Manipulación no vista durante el entrenamiento | Familia reservada fuera de train, no incluida en esta versión (implementada en v3); OOD no es cuarta clase de decisión corriente | OOD | NOT IMPLEMENTED |
 
 C2/C3: cualquier donor futuro deberá pertenecer al mismo split; la versión actual rechaza donors y no emite esas condiciones. C5 requiere una manipulación validada junto con contradicción, no basta renombrar una imagen. C10 exige una familia reservada fuera del entrenamiento; no hay C10 emitido ni una cuarta clase OOD añadida al enum de decisión. Su etiqueta canónica OOD se conserva en el registro de condiciones para la futura evaluación específica.
 
@@ -87,7 +89,7 @@ Cada ClaimRecord se serializa como EvidencePacket 0.2.0. `narrative`, `visual`, 
 
 ## Limitaciones científicas y siguiente revisión
 
-24 imágenes no bastan para conclusiones generalizables; solo tres fuentes de test. C2–C5/C10 pendientes; C8 parcial; C9 tiene cobertura selectiva por un criterio heurístico, no etiquetas de observabilidad adjudicadas por expertos. No hay daño/partes localizados en texto ni expedientes reales. El benchmark es una primera versión real y reproducible de escenarios controlados, no la validación final de la tesis.
+24 imágenes no bastan para conclusiones generalizables; solo tres fuentes de test. C2–C5/C10 no implementados en esta versión y C8 parcial (todos completos en v3); C9 tiene cobertura selectiva por un criterio heurístico, no etiquetas de observabilidad adjudicadas por expertos. No hay daño/partes localizados en texto ni expedientes reales. El benchmark es una primera versión real y reproducible de escenarios controlados, no la validación final de la tesis.
 
 Riesgo explícito de **shortcut lingüístico**: todos los C1 usan negaciones o “libre de”; todos los SUSPICIOUS actuales son C1. La ausencia de modalidades determina C6/C7 y un blur extremo caracteriza C9 por diseño. No presentar buen desempeño en esta versión como evidencia de razonamiento multimodal/reliability. Se necesita revisión semántica y diversificación controlada de narrativas/contradicciones antes de una comparación científica robusta. No se entrenó un clasificador para medir estos shortcuts.
 

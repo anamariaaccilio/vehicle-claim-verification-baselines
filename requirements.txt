@@ -25,5 +25,5 @@ matplotlib>=3.8
 streamlit>=1.33
 
 # === FASE 8 (opcional): forense ===
-# Especialista forense pendiente: ver docs/TRAINING.md en el repo hermano uafeg.
+# Especialista forense: TruFor se ejecuta en Kaggle (scripts/kaggle/k_trufor y scripts/kaggle/k_v2_trufor).
 # No se instalan aqui automaticamente (pesos/licencia bajo demanda).
