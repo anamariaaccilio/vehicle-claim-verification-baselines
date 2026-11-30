@@ -21,6 +21,8 @@ class EvidencePacket(BaseModel):
     visual: VisualEvidence | None = None
     image_quality: ImageQuality | None = None
     forensic: ForensicResult | None = None
+    forensic_inpaint: ForensicResult | None = None
+    """Especialista forense v2 (detector de inpainting, packets v2). None en los packets v1."""
     provenance: dict | None = None
     """Procedencia de las salidas de especialistas (modelo, hash de checkpoint,
     semilla, hash de imagen/texto). Nunca contiene etiquetas ni condicion."""

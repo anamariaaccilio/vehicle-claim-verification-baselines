@@ -82,3 +82,9 @@ access_token
 *.tmp
 .cache/
 .env*
+
+# auditoría v2: binarios regenerables
+data/qa/auditoria_v2/inspeccion/
+data/qa/auditoria_v2/*.npy
+data/qa/auditoria_v2/*.log
+data/raw/cardd_test/

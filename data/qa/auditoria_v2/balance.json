@@ -1,0 +1,167 @@
+{
+ "clase": {
+  "test": {
+   "INSUFFICIENT": 301,
+   "OOD": 129,
+   "SUPPORTED": 516,
+   "SUSPICIOUS": 645
+  },
+  "train": {
+   "INSUFFICIENT": 1316,
+   "SUPPORTED": 2272,
+   "SUSPICIOUS": 2840
+  },
+  "validation": {
+   "INSUFFICIENT": 266,
+   "SUPPORTED": 440,
+   "SUSPICIOUS": 550
+  }
+ },
+ "condicion": {
+  "test": {
+   "C0": 129,
+   "C1": 129,
+   "C10": 129,
+   "C2": 129,
+   "C3": 129,
+   "C4": 129,
+   "C5": 129,
+   "C6": 129,
+   "C7": 129,
+   "C8": 387,
+   "C9": 43
+  },
+  "train": {
+   "C0": 568,
+   "C1": 568,
+   "C2": 568,
+   "C3": 568,
+   "C4": 568,
+   "C5": 568,
+   "C6": 568,
+   "C7": 568,
+   "C8": 1704,
+   "C9": 180
+  },
+  "validation": {
+   "C0": 110,
+   "C1": 110,
+   "C2": 110,
+   "C3": 110,
+   "C4": 110,
+   "C5": 110,
+   "C6": 110,
+   "C7": 110,
+   "C8": 330,
+   "C9": 46
+  }
+ },
+ "homogeneidad_entre_particiones": {
+  "objetos_por_clase": {
+   "chi2": 55.84892599681626,
+   "dof": 14,
+   "p": 6.184851280419547e-07
+  },
+  "tipo_de_dano_fuentes": {
+   "chi2": 6.042740108738898,
+   "dof": 14,
+   "p": 0.9654026753773535
+  }
+ },
+ "objetos_por_clase": {
+  "test": {
+   "broken_part": 250,
+   "corrosion": 60,
+   "crack": 11,
+   "dent": 240,
+   "flaking": 43,
+   "missing_part": 109,
+   "paint_chip": 148,
+   "scratch": 446
+  },
+  "train": {
+   "broken_part": 1015,
+   "corrosion": 165,
+   "crack": 51,
+   "dent": 1165,
+   "flaking": 253,
+   "missing_part": 427,
+   "paint_chip": 996,
+   "scratch": 2192
+  },
+  "validation": {
+   "broken_part": 215,
+   "corrosion": 52,
+   "crack": 14,
+   "dent": 250,
+   "flaking": 41,
+   "missing_part": 88,
+   "paint_chip": 196,
+   "scratch": 552
+  }
+ },
+ "tipo_afirmado": {
+  "test": {
+   "broken_part": 24,
+   "corrosion": 8,
+   "crack": 2,
+   "dent": 32,
+   "flaking": 3,
+   "missing_part": 20,
+   "paint_chip": 12,
+   "scratch": 28
+  },
+  "train": {
+   "broken_part": 151,
+   "corrosion": 18,
+   "crack": 11,
+   "dent": 132,
+   "flaking": 16,
+   "missing_part": 82,
+   "paint_chip": 57,
+   "scratch": 101
+  },
+  "validation": {
+   "broken_part": 33,
+   "corrosion": 5,
+   "crack": 1,
+   "dent": 23,
+   "flaking": 5,
+   "missing_part": 14,
+   "paint_chip": 7,
+   "scratch": 22
+  }
+ },
+ "tipo_de_dano_fuentes": {
+  "test": {
+   "broken_part": 105,
+   "corrosion": 21,
+   "crack": 10,
+   "dent": 97,
+   "flaking": 17,
+   "missing_part": 75,
+   "paint_chip": 40,
+   "scratch": 81
+  },
+  "train": {
+   "broken_part": 458,
+   "corrosion": 70,
+   "crack": 43,
+   "dent": 439,
+   "flaking": 76,
+   "missing_part": 297,
+   "paint_chip": 200,
+   "scratch": 363
+  },
+  "validation": {
+   "broken_part": 94,
+   "corrosion": 18,
+   "crack": 14,
+   "dent": 88,
+   "flaking": 15,
+   "missing_part": 58,
+   "paint_chip": 37,
+   "scratch": 69
+  }
+ }
+}
