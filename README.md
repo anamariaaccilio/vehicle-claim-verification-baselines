@@ -110,22 +110,18 @@ modelos están registrados en [data/EXTERNAL_DATA.md](data/EXTERNAL_DATA.md).
 
 ## Resultados
 
-Las cifras finales de la tesis se calcularon en el repositorio `uafeg` (test evaluado una sola vez); estas figuras
-viven en `uafeg/presentacion/figuras/` (este repo no guarda imágenes, por su test de higiene), donde están también en SVG con su explicación (`LEEME.md`).
+Las cifras finales se calculan en el repositorio [`uafeg`](../uafeg/README.md). El test final externo tiene 349 fotos de CarDD y 4 461 reclamos, y se abrió una vez para la evaluación confirmatoria. Las tablas completas, con el archivo y el campo de cada cifra, están en `uafeg/docs/PARA_INFORME_V2.md`.
 
-![Especialistas](https://github.com/anamariaaccilio/uafeg/raw/main/presentacion/figuras/14_especialistas.png)
+| Sistema (test final externo) | PR-AUC Sospechoso [IC 95 %] | Falsas acusaciones en legítimos |
+|---|---|---|
+| UAFEG | 0.873 [0.865, 0.881] | 0.218 |
+| late fusion corregida (post hoc) | 0.866 [0.859, 0.873] | 0.251 |
+| DeepSets | 0.835 [0.826, 0.843] | 0.082 |
+| late fusion preregistrada | 0.669 [0.661, 0.679] | 0.456 |
 
-![Comparación general](https://github.com/anamariaaccilio/uafeg/raw/main/presentacion/figuras/02_comparacion_general.png)
+Fuente `uafeg/results/v2/resultados_completos.json` (ensemble de 3 semillas, post hoc). Las hipótesis preregistradas se evaluaron con una semilla (`uafeg/results/v2/evaluacion_final.json`): H1, H2 y H5 se aceptan, y H3 y H4 se rechazan. El late fusion preregistrado tenía un error de estandarización en sus entradas planas que lo rompe en el test final. Corregido, queda cerca de UAFEG (`uafeg/docs/diagnostico_late_fusion.md`).
 
-![Hipótesis](https://github.com/anamariaaccilio/uafeg/raw/main/presentacion/figuras/03_hipotesis_forest.png)
-
-En pocas palabras:
-- **UAFEG (G1) no supera a la fusión tardía calibrada B5**: PR-AUC de Suspicious 0.851 frente a 0.878, H1
-  rechazada.
-- **La compuerta no mejora la calibración**: H2 rechazada.
-- **El forense sí aporta**: H3 aceptada, +0.062.
-- **El especialista visual es el más débil de los tres.** Aun así, un análisis post hoc en `uafeg` muestra que
-  mejorar solo la parte visual no cierra la brecha.
+**Versión preliminar (v1).** En el test de desarrollo, UAFEG (G1) no superaba a la fusión tardía calibrada B5 (PR-AUC de Sospechoso 0.851 frente a 0.878). Sus resultados están en `uafeg/results/evaluation.json` y en `../PARA_INFORME.md`, y sus figuras en `uafeg/presentacion/figuras/`.
 
 ## Aportes de este repositorio
 
@@ -138,33 +134,48 @@ En pocas palabras:
   - forense: TruFor;
   - calidad de imagen;
   - confiabilidad r medida en validación.
+- **Versión final (v2)**:
+  - test final externo sellado con CarDD (`scripts/build_test_final_externo.py`, lock `benchmark_v2_test.lock.json`);
+  - auditoría automática del dataset (`scripts/audit_dataset_v2.py`);
+  - detector YOLO11l-seg con aumentos (kernels `scripts/kaggle/k_yolo_sweep_*`);
+  - NLI xlm-roberta-large ajustado en train y elegido en una validación de generalización (`scripts/nli_generalizacion_v2.py`, `scripts/augment_train_v2.py`);
+  - detector ligero de inpainting (`scripts/forensic_inpaint_v2.py`);
+  - EvidencePackets v2 (`scripts/build_evidence_packets_v2.py`).
 
 ## Limitaciones honestas
 
 - Los reclamos son escenarios controlados sobre imágenes reales, no expedientes de una aseguradora.
-- El especialista visual es débil (mAP de máscara bajo en HITL y mAP de caja aún más bajo en CarDD; ver tabla): 807 fuentes, 8 clases y un modelo nano.
+- El especialista visual es débil. En la v2 (YOLO11l-seg), el mAP50 de máscara es 0.153 en validación HITL (`uafeg/results/v2/especialistas_v2.json`).
 - C3 y C5 comparten exactamente las mismas imágenes editadas; C3 y casi todo C4 modifican menos del 0.5 % del área.
 - El test no es completamente ciego: se miró al diseñar la QA del benchmark.
-- Narrativo: el tipo de daño exacto acierta la mitad de las veces; se usa la familia de la ontología para medir r.
-- TruFor casi no distingue el inpainting de daño (AUROC 0.544 en C4), y no se reentrena.
+- Narrativo: los relatos son plantillas en español. El NLI v2 generaliza a frases nuevas, pero con el mismo vocabulario de daños.
+- TruFor casi no distingue el inpainting de las máscaras diminutas de la v3 (AUROC 0.544 en C4). En el test final, con regiones más grandes, llega a 0.806, y el detector de inpainting v2 a 0.936.
 
 ## Cómo reproducir
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip install --no-deps -e .
+.venv/bin/python -m pip install -r requirements-lock.txt     # versiones fijas de la versión final
+.venv/bin/python -m pip install --no-deps -e . -e ../uafeg
+ln -s ../vehicle-claim-verification-baselines/.venv ../uafeg/.venv
 ```
 
-Pruebas, comprobación del benchmark sin regenerarlo, y demo:
+Pruebas, comprobación de los benchmarks sin regenerarlos y objetivos de la versión final:
 
 ```bash
-env -u PYTHONPATH OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest -q
+make test                                                     # tests de este repositorio
 env -u PYTHONPATH .venv/bin/python scripts/build_benchmark_v3.py --check --verify-images
-./run_demo.sh
+env -u PYTHONPATH .venv/bin/python scripts/build_test_final_externo.py check
+make reproduce    # tablas, figuras e informe de la versión final (se delega en ../uafeg)
+make demo         # demo web de UAFEG
+make hitl         # análisis de la revisión humana
 ```
 
 Los scripts de auditoría escriben en `reports/`, que está fuera de git porque su contenido se regenera. Las mediciones que otros componentes leen viven en `data/qa/`. El segundo comando necesita las imágenes descargadas y no resuelve ninguna ambigüedad científica: superar una verificación estructural no cambia `READY_FOR_MODELS`.
+
+## Revisión humana
+
+La revisión con personas queda como trabajo futuro. La herramienta, las instrucciones y el paquete de 60 casos están en `uafeg` (`make hitl-app` y `uafeg/review/v2/INSTRUCCIONES_REVISORES.md`), y `make hitl` analiza las respuestas.
 
 ## Organización
 
@@ -192,6 +203,19 @@ Los scripts de auditoría escriben en `reports/`, que está fuera de git porque 
 | `prepare_damage_specialist_data.py`, `train_damage_specialist.py` | Datos y entrenamiento local del especialista visual (el final se entrenó en Kaggle) |
 | `run_specialists.py`, `build_evidence_packets.py` | Especialistas, confiabilidad r y `EvidencePacket` |
 | `create_demo_variants.py` | Variantes de la demo |
-| `kaggle/` | Kernels de Kaggle (YOLO v1/v2 y yolo11m post hoc, inferencia visual, TruFor, B8) y empaquetado de datos (`stage_code.py`, `stage_variants.py`) |
+| `build_test_final_externo.py`, `audit_dataset_v2.py` | Test final externo sellado (CarDD) y auditoría automática del dataset (v2) |
+| `nli_generalizacion_v2.py`, `augment_train_v2.py`, `forensic_inpaint_v2.py`, `build_evidence_packets_v2.py` | NLI v2, paráfrasis de train, detector de inpainting y EvidencePackets de la versión final |
+| `kaggle/` | Kernels de Kaggle: YOLO v1, v2 y los barridos YOLO11, inferencia visual, TruFor, NLI v2, auditoría con MLLM y B8; empaquetado de datos (`stage_code.py`, `stage_v2.py`, `stage_variants.py`) |
 
 Los protocolos que fijan reglas y no se regeneran están en la raíz: [el contrato experimental](EXPERIMENTAL_PROTOCOL.md), [el diseño estadístico](STATISTICAL_EVALUATION_PROTOCOL.md) y los protocolos de construcción del benchmark ([general](BENCHMARK_PROTOCOL.md) y [v2](BENCHMARK_V2_PROTOCOL.md)).
+
+## Licencias
+
+- Código: el repositorio todavía no declara una licencia; elegirla le corresponde a la autora.
+- Datos: Humans in the Loop *Car Parts and Car Damages* (CC0 1.0) y CarDD (CC BY-NC 4.0, solo uso no comercial; ver `data/EXTERNAL_DATA.md`).
+- Modelos de terceros: Ultralytics YOLO (AGPL-3.0), TruFor (licencia de investigación no comercial de GRIP-UNINA), xlm-roberta-large-xnli y mDeBERTa-v3 xnli (MIT), Qwen2.5-VL-7B-Instruct (Apache-2.0).
+
+## Cómo citar
+
+Ver la sección "Cómo citar" de [`uafeg/README.md`](../uafeg/README.md). Si usa el benchmark, cite también Humans in the Loop y CarDD (Wang, Li y Wu, IEEE T-ITS 2023).
+
