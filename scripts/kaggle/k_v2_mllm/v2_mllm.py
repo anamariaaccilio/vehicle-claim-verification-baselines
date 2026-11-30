@@ -36,7 +36,7 @@ else:
 q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16) if "7B" in chosen else None
 model = M.from_pretrained(chosen, torch_dtype=torch.float16, device_map="cuda", quantization_config=q).eval()
 proc = AutoProcessor.from_pretrained(chosen, max_pixels=768 * 28 * 28)
-PROMPT = ("Eres analista de reclamos de seguros vehiculares. Recibes el relato del asegurado y una foto (puede faltar uno de los dos). "
+INSTRUCCION = ("Eres analista de reclamos de seguros vehiculares. Recibes el relato del asegurado y una foto (puede faltar uno de los dos). "
           "Responde con UNA sola palabra: SUPPORTED si el relato describe daños que se ven en la foto y no hay señales de edición; "
           "SUSPICIOUS si el relato contradice la foto, la foto parece de otro vehículo o muestra señales de edición; "
           "INSUFFICIENT si falta el relato o la foto, o la foto no permite juzgar.\nRelato: {relato}")
@@ -45,7 +45,7 @@ for c in casos:
     content = []
     if c.get("foto"):
         content.append({"type": "image", "image": Image.open(base / c["foto"]).convert("RGB")})
-    content.append({"type": "text", "text": PROMPT.format(relato=c.get("relato") or "(sin relato)")})
+    content.append({"type": "text", "text": INSTRUCCION.format(relato=c.get("relato") or "(sin relato)")})
     msgs = [{"role": "user", "content": content}]
     text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     imgs = [x["image"] for x in content if x["type"] == "image"]
@@ -57,6 +57,6 @@ for c in casos:
     rows.append({"case_id": c["case_id"], "etiqueta_mllm": lab, "respuesta": ans})
     print(c["case_id"], lab, ans, flush=True)
 (W / "auditoria_mllm.json").write_text(json.dumps({"tipo": "AUDITORÍA AUTOMÁTICA CON MLLM (no es revisión humana)",
-    "modelo": chosen, "licencias": lic, "prompt": PROMPT, "decodificacion": "greedy, 8 tokens",
+    "modelo": chosen, "licencias": lic, "instruccion": INSTRUCCION, "decodificacion": "greedy, 8 tokens",
     "segundos": round(time.time() - t0, 1), "casos": rows}, indent=1, ensure_ascii=False))
 print("DONE")

@@ -22,7 +22,7 @@ ClaimRecord sigue siendo alias de Claim; se extendió explícitamente el contrat
 
 No se copian polígonos/bytes raw al manifest: se referencia el archivo de anotación y su SHA256. Las clases anotadas son ground truth para auditoría. **No usar expected_label, annotated_damage_classes, condition, provenance, IDs o metadata de transformación como features de un modelo**. Los inputs de verificación son la narrativa y la imagen/evidencias derivadas legítimamente de ella.
 
-Los Claim mínimos anteriores siguen siendo construibles con sus campos previos. Los registros con condition exigen provenance/split/label/parent completos. JSON marcado explícitamente como schema 0.1.0 no se acepta como 0.2.0 en silencio; el benchmark nuevo se regenera. No existían packets congelados en el lock previo.
+Los Claim mínimos del schema 0.1.0 siguen siendo construibles con sus campos de entonces. Los registros con condition exigen provenance/split/label/parent completos. JSON marcado explícitamente como schema 0.1.0 no se acepta como 0.2.0 en silencio; el benchmark nuevo se regenera. No existían packets congelados en el lock previo.
 
 ## Taxonomía canónica C0–C10
 

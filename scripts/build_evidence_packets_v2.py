@@ -1,12 +1,12 @@
-"""EvidencePackets v2 (Fase C6): benchmark v4 (= v3 + correcciones) y test final externo.
+"""EvidencePackets finales: benchmark v4 (= v3 + correcciones) y test final externo.
 
     python scripts/build_evidence_packets_v2.py reliability   # r v2 por especialista, SOLO en validación
     python scripts/build_evidence_packets_v2.py packets       # artifacts/packets/v2/{train,validation,test,test_final}.jsonl
 
-Diferencias con la v1 (scripts/build_evidence_packets.py, que no se toca):
+Diferencias con el constructor base (scripts/build_evidence_packets.py, que no se toca):
 - v4: fuera las 2 fuentes de validación con gemelo en train; file_size_bytes y file_format en nulo.
-- visual = detector elegido en validación en la Fase C1 (UAFEG_V2_VISUAL, archivo visual.jsonl).
-- forense TruFor igual que en v1; forense v2 (inpainting) en el campo nuevo ``forensic_inpaint``.
+- visual = detector elegido en validación (UAFEG_V2_VISUAL, archivo visual.jsonl).
+- forense TruFor igual que en el constructor base; detector de inpainting en el campo nuevo ``forensic_inpaint``.
 - test_final: mismos especialistas, sin mirar ninguna métrica (solo se construyen los packets).
 Las salidas de especialistas para el test final viven en artifacts/specialists_v2/test_final/.
 """
@@ -232,7 +232,7 @@ def build_packets():
         files[f"{split}.jsonl"] = {"sha256": sha_file(p), "n_packets": len(lines)}
     man = {"benchmark_version": V4["benchmark_version"], "files": files, "missing": dict(missing),
            "v4_exclusions": V4["exclude_sources"], "reliability_sha256": sha_file(RELIABILITY),
-           "visual_dir": str(VIS.relative_to(ROOT)), "narrative": NARR_V2 or "v1 (mDeBERTa zero-shot)",
+           "visual_dir": str(VIS.relative_to(ROOT)), "narrative": NARR_V2 or "mDeBERTa zero-shot",
            "visual_provenance": {k: vis_prov.get(k) for k in ("model", "checkpoint_sha256", "output_sha256")}}
     (OUT / "packets_manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")
     print(json.dumps(files, indent=1), dict(missing))

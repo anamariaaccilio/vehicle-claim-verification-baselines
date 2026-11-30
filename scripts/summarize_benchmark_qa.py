@@ -1,7 +1,7 @@
 """Summarize measured QA for frozen v2 and candidate v3; never adjudicate labels."""
 from collections import Counter
 from pathlib import Path
-import heapq,itertools,json,sys
+import json,sys
 ROOT=Path(__file__).resolve().parents[1]
 REPORTS=ROOT/'reports'      # salida regenerable, fuera de git (ver .gitignore)
 DATA_QA=ROOT/'data/qa'      # mediciones que el demo y otros scripts leen

@@ -1,12 +1,11 @@
 """Stage small code/label bundle for Kaggle kernels (no images)."""
-import json, sys, tarfile, hashlib, os, shutil
+import json, sys, tarfile, os, shutil
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 OUT = Path(sys.argv[1])
 from src.data.manifest import load_manifest
 from src.damage.train import build_yolo_seg_dataset
-import yaml
 recs = load_manifest(ROOT / "data/processed/damage_specialist/source_manifest.jsonl")
 print(len(recs), {s: sum(1 for r in recs if r.split and r.split.value == s) for s in ["train","validation","test"]})
 tmp = OUT.parent / "yolo_tmp"

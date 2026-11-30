@@ -56,7 +56,6 @@ def test_risk_coverage_curve_monotonic_coverage_and_valid_aurc():
 
 
 def test_perfect_ranking_gives_lower_aurc_than_random_ranking():
-    n = 100
     correct = np.array([True] * 70 + [False] * 30)
     # ranking perfecto: errores todos al final (mayor incertidumbre)
     perfect_uncertainty = np.concatenate([np.linspace(0, 0.5, 70), np.linspace(0.51, 1.0, 30)])

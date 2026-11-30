@@ -1,6 +1,6 @@
-"""Aumento de datos SOLO en train (rondas de mejora): paráfrasis por reglas de los relatos de train.
+"""Aumento de datos SOLO en train: paráfrasis por reglas de los relatos de train.
 
-    python scripts/augment_train_v2.py texts      # genera las paráfrasis y corre el NLI v1 sobre ellas (CPU)
+    python scripts/augment_train_v2.py texts      # genera las paráfrasis y corre el NLI zero-shot de referencia sobre ellas (CPU)
     python scripts/augment_train_v2.py packets    # artifacts/packets/<dir>/train_aug.jsonl: copias de los packets de train
                                                   # con el relato parafraseado (misma imagen, misma etiqueta)
 

@@ -25,7 +25,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.forensic.inpaint_detector import BLOCK, FEATURES, block_features, block_labels, image_score, mask_64x48  # noqa: E402
+from src.forensic.inpaint_detector import FEATURES, block_features, block_labels, image_score, mask_64x48  # noqa: E402
 
 OUT = ROOT / "artifacts/specialists_v2/forensic_inpaint"
 V3 = ROOT / "data/manifests/benchmark_v3"
@@ -68,7 +68,6 @@ def box_inpaints(rgb, src_ann, rng, k=2):
 
 
 def build_training(neg_per_image=40, frac_c8=0.34):
-    from PIL import Image
     rng = np.random.default_rng(SEED)
     rows = [c for c in claims() if c["split"] == "train"]
     X, y = [], []

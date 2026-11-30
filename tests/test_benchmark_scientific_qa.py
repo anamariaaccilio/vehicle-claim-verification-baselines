@@ -1,6 +1,5 @@
 """Scientific QA guards: descriptive inference, no mislabeled human review."""
 import copy
-from html.parser import HTMLParser
 import json
 from pathlib import Path
 

@@ -2,7 +2,7 @@
 # unique benchmark-v3 images, native resolution. Weights: official GRIP-UNINA zip (non-profit
 # research licence), SHA-256 verified; checkpoint loaded with weights_only=True + allow-listed
 # numpy scalars. Every input image is SHA-256 verified against the frozen v3 index.
-import subprocess, sys, json, hashlib, os, glob, tarfile, time, platform, zipfile, io
+import subprocess, sys, json, hashlib, os, glob, tarfile, time, platform, zipfile
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "yacs"], check=True)
 from pathlib import Path
 import numpy as np, torch

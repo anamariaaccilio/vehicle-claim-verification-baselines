@@ -1,4 +1,4 @@
-import json, sys, tarfile, os
+import json, sys, tarfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 group, out = sys.argv[1], Path(sys.argv[2])

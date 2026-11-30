@@ -1,4 +1,4 @@
-"""Validación de generalización del NLI (ronda C2): relatos de VALIDACIÓN reescritos con reglas nuevas, distintas de
+"""Validación de generalización del NLI: relatos de VALIDACIÓN reescritos con reglas nuevas, distintas de
 las paráfrasis del ajuste (kernel uafeg-v2-nli) y de las plantillas del test final. Mide tipo exacto, familia y
 polaridad de la afirmación principal para cada candidato. Criterio de elección: media de familia y polaridad en
 esta validación reescrita (la validación original comparte plantillas con train y premia la memorización).

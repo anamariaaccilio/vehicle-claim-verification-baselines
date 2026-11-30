@@ -1,8 +1,8 @@
-# UAFEG v2 — Kaggle GPU kernel (Fases C1 y C6): con el detector elegido SOLO por validación entre los candidatos
-# del barrido YOLO11 (y el yolo11m post hoc), inferencia visual sobre las 5 240 imágenes de v3 y las del test final
+# UAFEG — Kaggle GPU kernel: con el detector elegido SOLO por validación entre los candidatos
+# del barrido YOLO11 (y un yolo11m auxiliar), inferencia visual sobre las 5 240 imágenes de v3 y las del test final
 # externo, y TruFor sobre el test final externo. Toda imagen se verifica por SHA-256. No se calcula ninguna
 # métrica sobre el test final: solo se producen salidas de especialistas.
-import subprocess, sys, json, hashlib, os, glob, tarfile, time, platform, math, base64, zipfile, shutil
+import subprocess, sys, json, hashlib, os, glob, tarfile, time, math, base64, zipfile, shutil
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ultralytics==8.4.155", "yacs"], check=True)
 from pathlib import Path
 import numpy as np, cv2, torch

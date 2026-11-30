@@ -1,5 +1,5 @@
 """Genera los dos kernels del barrido YOLO11 (Fase C1) con su lista de configuraciones fija."""
-import json, sys
+import json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SWEEP = {

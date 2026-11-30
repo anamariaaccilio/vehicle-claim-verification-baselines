@@ -1,12 +1,12 @@
-# UAFEG v2 — Kaggle GPU kernel (Fase C2): especialista narrativo v2.
-# Candidatos: (a) el NLI de la v1 (mDeBERTa-v3-base-mnli-xnli, zero-shot); (b) NLI multilingües más grandes o más
+# UAFEG — Kaggle GPU kernel: especialista narrativo.
+# Candidatos: (a) el NLI zero-shot de referencia (mDeBERTa-v3-base-mnli-xnli); (b) NLI multilingües más grandes o más
 # entrenados, zero-shot; (c) el mejor zero-shot ajustado con las afirmaciones de TRAIN (más paráfrasis por reglas).
 # Solo se usan modelos cuya licencia declarada en Hugging Face sea MIT o Apache-2.0. Selección SOLO en validación:
 # media de la exactitud por familia y de la exactitud de polaridad de la afirmación principal. Luego, inferencia
 # del elegido sobre todos los relatos (v3 y test final) con el mismo formato que scripts/run_specialists.py.
-import subprocess, sys, json, hashlib, glob, time, random, re, os
+import sys, json, hashlib, glob, time, random
 from pathlib import Path
-import numpy as np, torch
+import torch
 W = Path("/kaggle/working")
 def find(p):
     h = sorted(glob.glob(f"/kaggle/input/**/{p}", recursive=True))

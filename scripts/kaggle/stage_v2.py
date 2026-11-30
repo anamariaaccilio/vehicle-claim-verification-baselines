@@ -7,7 +7,7 @@ dir_code   : código mínimo del NLI, nli_data.json (train/val de v4 y todos los
 dir_images : test_final_images.tar con las imágenes del test final nombradas por SHA-256.
 Las etiquetas del test final NO se suben: solo imágenes y textos (los especialistas no ven etiquetas).
 """
-import hashlib, json, shutil, sys, tarfile
+import json, shutil, sys, tarfile
 from pathlib import Path
 import yaml
 ROOT = Path(__file__).resolve().parents[2]

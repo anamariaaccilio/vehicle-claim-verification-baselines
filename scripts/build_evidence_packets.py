@@ -48,7 +48,7 @@ BUNDLE = ROOT / "data/manifests/benchmark_v3"
 import os  # noqa: E402
 
 SPEC = ROOT / "artifacts/specialists"
-# Post hoc overrides (default = official v3): a different visual.jsonl, output dir and reliability file,
+# Optional overrides (default = official v3): a different visual.jsonl, output dir and reliability file,
 # so an alternative detector never overwrites the official packets.
 VIS = Path(os.environ.get("UAFEG_VISUAL_DIR", SPEC))
 OUT = Path(os.environ.get("UAFEG_PACKETS_OUT", ROOT / "artifacts/packets/v3"))

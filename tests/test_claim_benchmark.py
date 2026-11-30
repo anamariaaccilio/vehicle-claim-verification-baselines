@@ -11,7 +11,7 @@ import yaml
 from pydantic import ValidationError
 
 from src.data.claim_benchmark import (
-    build_benchmark, canonical, frozen_splits, validate_bundle, validate_claims,
+    build_benchmark, frozen_splits, validate_bundle, validate_claims,
 )
 from src.data.duplicate_audit import group_sources, image_fingerprints
 from src.schemas.claim import ClaimRecord, Split

@@ -22,7 +22,7 @@
   "lamina": "inspección de data/qa/auditoria_v2/fugas.json (pares_entre_particiones_detalle)"
  },
  "detecciones_confiadas_sin_anotacion": {
-  "criterio": "yolo11m post hoc, confianza>=0.6, IoU<0.3 con toda caja anotada, solo validación y test (fuera de muestra del detector)",
+  "criterio": "yolo11m auxiliar, confianza>=0.6, IoU<0.3 con toda caja anotada, solo validación y test (fuera de muestra del detector)",
   "n": 55,
   "conteo": {
    "posible_anotacion_faltante": 10,

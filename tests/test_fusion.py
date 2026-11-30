@@ -7,10 +7,9 @@ from src.fusion.features import (
     FeatureVector,
     build_feature_vector,
     jensen_shannon_distance,
-    normalize,
     visual_scores_from_evidence,
 )
-from src.fusion.rules import RuleTrace, evaluate, load_rules_config
+from src.fusion.rules import evaluate, load_rules_config
 from src.narrative.nli_extractor import NarrativeResult
 from src.schemas.evidence import (
     CANONICAL_DAMAGE_CLASSES,

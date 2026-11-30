@@ -16,3 +16,20 @@ include = ["src*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+
+[tool.ruff]
+line-length = 150
+# archivos firmados en el lock del benchmark (uafeg/benchmark.lock.json): no se reformatean
+extend-exclude = ["scripts/apply_v3_validity_criteria.py", "src/data/benchmark_qa.py", "src/data/benchmark_v2.py", "src/data/benchmark_v3.py", "src/data/claim_benchmark.py", "src/data/duplicate_audit.py", "src/data/hitl_supervisely.py", "src/data/manifest.py", "src/data/split.py", "src/data/split_audit.py", "src/evaluation/metrics.py", "src/evaluation/stress_slices.py", "src/fusion/rules.py", "src/schemas/claim.py", "src/schemas/evidence.py", "src/schemas/packet.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# estilo compacto del repositorio: varias sentencias por línea e imports tardíos en scripts
+ignore = ["E401", "E402", "E701", "E702", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# scripts y demo con líneas de datos largas (tablas, URLs y textos)
+"scripts/**" = ["E501"]
+"demo/**" = ["E501"]
+"tests/test_hitl_supervisely.py" = ["E501"]

@@ -6,8 +6,7 @@ la tesis (capitulo2.tex, eq:abstencion): la regla es
 "y_hat = INSUFFICIENT/revision si U(x) > tau_U O c_bar(x) < tau_c" donde
 c_bar(x) es la COBERTURA AGREGADA del expediente (que tanto del campo
 relevante se observo), NO la confianza de la prediccion (max probabilidad).
-La version anterior de este modulo llamaba a esta segunda senal
-"confidence"; se renombra a "evidence_coverage" para que coincida
+Esta segunda senal se llama "evidence_coverage" (no "confidence") y se nombra asi a "evidence_coverage" para que coincida
 exactamente con c_bar(x) de la tesis y no se confunda con max-probability
 confidence (una senal distinta que la tesis no usa aqui).
 
